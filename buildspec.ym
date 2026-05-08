@@ -1,0 +1,24 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing..."
+      - yum install -y gcc
+  
+  build:
+    commands:
+      - echo "Building..."
+      - gcc hello.c -o hello-app
+  
+  post_build:
+    commands:
+      - echo "Testing..."
+      - ./hello-app
+      - echo "Build complete!"
+
+artifacts:
+  files:
+    - hello-app
+    - appspec.yml
+    - scripts/**/*
