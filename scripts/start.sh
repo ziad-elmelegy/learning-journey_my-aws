@@ -1,4 +1,5 @@
 #!/bin/bash
 cd /tmp
 chmod +x hello-app
-./hello-app > /tmp/hello.log 2>&1 &
+nohup ./hello-app > /tmp/hello.log 2>&1 &
+sleep 2
