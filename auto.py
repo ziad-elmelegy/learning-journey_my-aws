@@ -6,7 +6,7 @@ import termcolor
 
 class DevOpsAutomation:
     def __init__(self):
-        self.repo_dir = Path("mnt/d/my_github/python-scripts")
+        self.repo_dir = Path(".")
         self.project_dir = self.repo_dir / "devops-practice"
         self.repo_dir.mkdir(parents=True, exist_ok=True)
         self.report_data = {}
@@ -76,7 +76,7 @@ class DevOpsAutomation:
         print("\n")
         print(" CREATING BACKUP ".center(60, "#"))
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        backup_dir = Path("mnt/d/my_github/python-scripts/backups")
+        backup_dir = Path(".")
         backup_dir.mkdir(parents=True, exist_ok=True)
         backup_file = backup_dir / f"backup_file-{timestamp}.tar.gz"
         result = self.run_command(f"tar -czf '{backup_file}' '{self.project_dir}'", f"creating backup: {backup_file.name}")
